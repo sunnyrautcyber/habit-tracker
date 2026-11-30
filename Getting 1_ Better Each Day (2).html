@@ -1,0 +1,1425 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Getting 1% Better Each Day</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ═══════════════════════════════════════════════
+   DARK MODE TOKENS
+═══════════════════════════════════════════════ */
+:root {
+  --bg:         #0F0F14;
+  --bg2:        #16161F;
+  --surface:    #1E1E2A;
+  --surface2:   #252535;
+  --border:     #2E2E42;
+  --border2:    #3A3A52;
+
+  --purple:     #A78BFA;
+  --purple-d:   #7C3AED;
+  --purple-dim: #2D2040;
+  --purple-glow:#7C3AED44;
+
+  --green:      #34D399;
+  --green-dim:  #0D2B22;
+  --red:        #F87171;
+  --red-dim:    #2B0D0D;
+  --orange:     #FBBF24;
+  --orange-dim: #2B1E05;
+  --blue:       #60A5FA;
+  --blue-dim:   #0D1B2B;
+  --pink:       #F472B6;
+
+  --text:       #F0EEFF;
+  --text-2:     #A39FC0;
+  --text-3:     #6B6888;
+
+  --radius:     14px;
+  --radius-sm:  8px;
+
+  /* weekend column tint */
+  --wk-bg:      #1A1628;
+  --wk-th:      #22173A;
+  --today-ring: #FBBF24;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── HEADER ─────────────────────────────────── */
+header {
+  background: linear-gradient(135deg, #3B1F8C 0%, #1E1050 60%, #0F0A2E 100%);
+  padding: env(safe-area-inset-top, 12px) 16px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid #2A1F6A;
+  gap: 10px;
+}
+.header-left h1 {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.3px;
+  line-height: 1.2;
+}
+.header-left p {
+  font-size: 0.68rem;
+  color: rgba(255,255,255,0.5);
+  margin-top: 2px;
+}
+.header-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 7px 13px; border-radius: var(--radius-sm); border: none;
+  font-family: inherit; font-size: 0.75rem; font-weight: 700;
+  cursor: pointer; transition: all 0.15s; white-space: nowrap;
+}
+.btn-ghost { background: rgba(255,255,255,0.1); color: #fff; }
+.btn-ghost:hover, .btn-ghost:active { background: rgba(255,255,255,0.2); }
+.btn-accent { background: var(--purple-d); color: #fff; }
+.btn-accent:hover, .btn-accent:active { background: #6D28D9; }
+
+/* ── MONTH NAV ───────────────────────────────── */
+.month-nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 12px 16px 0;
+}
+.month-nav-btn {
+  background: var(--surface2); border: 1px solid var(--border2);
+  border-radius: var(--radius-sm); width: 36px; height: 36px; cursor: pointer;
+  font-size: 1.1rem; color: var(--purple); font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  transition: all 0.15s;
+}
+.month-nav-btn:active { background: var(--purple-dim); }
+.month-label {
+  font-size: 1rem; font-weight: 800; color: var(--text); text-align: center;
+}
+
+/* ── MAIN ────────────────────────────────────── */
+main { padding: 14px 12px 90px; max-width: 900px; margin: 0 auto; }
+
+/* ── SECTION CARD ────────────────────────────── */
+.section-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.section-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 11px 14px; background: var(--purple-dim);
+  border-bottom: 1px solid var(--border);
+}
+.section-header h2 {
+  font-size: 0.72rem; font-weight: 700; color: var(--purple);
+  letter-spacing: 0.8px; text-transform: uppercase;
+}
+.section-hint {
+  font-size: 0.62rem; color: var(--text-3); font-weight: 500;
+}
+
+/* ── INSIGHTS GRID ───────────────────────────── */
+.insights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.insight-card {
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 11px 10px;
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--purple);
+  position: relative; overflow: hidden;
+}
+.insight-card::before {
+  content: ''; position: absolute; bottom: -10px; right: -10px;
+  width: 40px; height: 40px; border-radius: 50%;
+  background: var(--purple); opacity: 0.07;
+}
+.insight-card.green  { border-top-color: var(--green); }
+.insight-card.green::before  { background: var(--green); }
+.insight-card.orange { border-top-color: var(--orange); }
+.insight-card.orange::before { background: var(--orange); }
+.insight-card.pink   { border-top-color: var(--pink); }
+.insight-card.pink::before   { background: var(--pink); }
+.insight-card.blue   { border-top-color: var(--blue); }
+.insight-card.blue::before   { background: var(--blue); }
+.insight-card.red    { border-top-color: var(--red); }
+.insight-card.red::before    { background: var(--red); }
+.insight-val { font-size: 1.4rem; font-weight: 800; color: var(--text); line-height: 1; }
+.insight-label { font-size: 0.6rem; color: var(--text-2); margin-top: 3px; font-weight: 500; line-height: 1.3; }
+
+/* ── TABLE ───────────────────────────────────── */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { border-collapse: collapse; width: 100%; min-width: 700px; }
+th, td { border: 1px solid var(--border); text-align: center; padding: 0; }
+
+/* Header row 1 */
+.th-emoji {
+  width: 48px; min-width: 48px; background: var(--purple-dim);
+  font-size: 0.62rem; font-weight: 700; color: var(--purple);
+  padding: 5px 3px; vertical-align: middle;
+  position: sticky; left: 0; z-index: 4;
+}
+.th-protocol {
+  min-width: 130px; width: 130px; background: var(--purple-dim);
+  font-size: 0.65rem; font-weight: 700; color: var(--purple);
+  padding: 5px 8px; text-align: left; vertical-align: middle;
+  position: sticky; left: 48px; z-index: 4;
+  box-shadow: 2px 0 4px rgba(0,0,0,0.25);
+}
+.th-day {
+  width: 28px; min-width: 26px; font-size: 0.68rem; font-weight: 700;
+  color: var(--text-2); background: var(--surface2); padding: 4px 0;
+}
+.th-day.weekend { background: var(--wk-th); color: var(--orange); }
+.th-day.today-hd { background: var(--orange-dim) !important; color: var(--orange) !important; outline: 2px solid var(--orange); outline-offset: -2px; }
+.th-dayname { font-size: 0.55rem; color: var(--text-3); background: var(--surface); height: 18px; }
+.th-dayname.weekend { background: var(--wk-bg); color: var(--orange); }
+.th-dayname.today-hd { background: var(--orange-dim) !important; color: var(--orange) !important; }
+.th-total-h { width: 30px; background: var(--purple-dim); font-size: 0.7rem; color: var(--purple); font-weight: 800; }
+.th-del { width: 32px; min-width: 30px; background: var(--red-dim); }
+.td-del-btn {
+  width: 100%; height: 100%; min-height: 30px; border: none; cursor: pointer;
+  background: transparent; color: var(--red); font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.1s;
+}
+.td-del-btn:hover, .td-del-btn:active { background: var(--red-dim); }
+
+/* Data cells */
+.td-emoji {
+  background: var(--surface2); font-size: 1rem; text-align: center;
+  vertical-align: middle; padding: 2px;
+  cursor: pointer;
+  position: sticky; left: 0; z-index: 2; min-width: 48px;
+}
+.td-protocol {
+  text-align: left; padding: 0 6px;
+  background: var(--surface2);
+  position: sticky; left: 48px; z-index: 2;
+  box-shadow: 2px 0 4px rgba(0,0,0,0.25);
+}
+.td-protocol input {
+  border: none; outline: none; width: 100%; font-family: inherit;
+  font-size: 0.72rem; background: transparent; color: var(--text);
+  font-weight: 600; padding: 6px 0;
+}
+.td-protocol input::placeholder { color: var(--text-3); }
+.td-wk { background: var(--wk-bg); }
+
+/* Action cells */
+.cell-btn {
+  width: 100%; height: 100%; min-height: 30px;
+  border: none; cursor: pointer; background: transparent;
+  font-size: 0.9rem; transition: background 0.1s;
+  display: flex; align-items: center; justify-content: center;
+  line-height: 1;
+}
+.cell-btn:active { opacity: 0.7; }
+td.weekend-col { background: var(--wk-bg); }
+.cell-btn:not(.done):not(.skip):hover { background: var(--purple-dim); }
+.cell-btn.done {
+  background: var(--green-dim);
+  color: var(--green);
+  font-size: 1rem; font-weight: 900;
+}
+.cell-btn.skip {
+  background: var(--red-dim);
+  color: var(--red);
+  font-size: 0.85rem;
+}
+.cell-btn:disabled { opacity: 0.2; cursor: default; }
+td.today-col { background: var(--orange-dim) !important; }
+td.today-col .cell-btn:not(.done):not(.skip) { background: transparent; }
+
+.td-total-val {
+  font-size: 0.72rem; font-weight: 800; color: var(--purple);
+  background: var(--purple-dim);
+}
+
+/* Row alternating */
+tr.protocol-row:nth-child(even) .td-protocol,
+tr.protocol-row:nth-child(even) .td-emoji { background: #1B1B28; }
+tr.protocol-row:nth-child(even) .td-wk { background: #191525; }
+
+/* Total row */
+.row-total td { background: var(--purple-dim); font-size: 0.68rem; font-weight: 700; color: var(--purple); padding: 4px 1px; }
+.row-total .td-protocol { font-weight: 800; font-size: 0.72rem; }
+
+/* ── SLEEP TABLE ─────────────────────────────── */
+.sleep-label-cell {
+  font-size: 0.7rem; font-weight: 600; color: var(--text-2);
+  padding: 3px 8px; text-align: left; background: var(--surface2);
+  white-space: nowrap; min-width: 60px;
+}
+.sleep-btn {
+  width: 100%; min-height: 26px; border: none; cursor: pointer;
+  background: transparent; font-size: 0.75rem; transition: background 0.1s;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-3);
+}
+.sleep-btn.s9 { background: #3B1F8C; color: var(--purple); font-weight: 800; }
+.sleep-btn.s8 { background: var(--green-dim); color: var(--green); font-weight: 800; }
+.sleep-btn.s7 { background: var(--blue-dim); color: var(--blue); font-weight: 800; }
+.sleep-btn.s6 { background: var(--orange-dim); color: var(--orange); font-weight: 800; }
+.sleep-btn.s5 { background: var(--red-dim); color: var(--red); font-weight: 800; }
+
+/* ── HEATMAP ─────────────────────────────────── */
+.heatmap-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, 24px);
+  gap: 4px; padding: 14px 14px 16px;
+}
+.hm-cell {
+  width: 24px; height: 24px; border-radius: 5px;
+  background: var(--surface2); cursor: default;
+  transition: transform 0.1s;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.6rem; color: transparent;
+}
+.hm-cell:active { transform: scale(1.3); }
+.hm-cell[data-p="0"] { background: var(--surface2); }
+.hm-cell[data-p="1"] { background: #2D1F60; }
+.hm-cell[data-p="2"] { background: #4B2FA0; }
+.hm-cell[data-p="3"] { background: #6D3ED4; }
+.hm-cell[data-p="4"] { background: var(--purple); }
+.hm-cell.today-hm { outline: 2px solid var(--orange); outline-offset: 1px; }
+
+/* ── PROGRESS / STATS ────────────────────────── */
+.stats-grid {
+  display: flex; flex-direction: column; gap: 12px;
+  padding: 14px;
+}
+.stat-row {
+  background: var(--surface2);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 12px;
+}
+.stat-row-top {
+  display: flex; align-items: center; justify-content: space-between;
+  margin-bottom: 8px;
+}
+.stat-name {
+  display: flex; align-items: center; gap: 6px;
+  font-size: 0.78rem; font-weight: 700; color: var(--text);
+}
+.stat-name .emo { font-size: 1rem; }
+.stat-badges { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.badge {
+  font-size: 0.62rem; font-weight: 700; padding: 2px 7px;
+  border-radius: 99px; white-space: nowrap;
+}
+.badge-pct { background: var(--purple-dim); color: var(--purple); }
+.badge-streak { background: var(--orange-dim); color: var(--orange); }
+.badge-best  { background: var(--green-dim);  color: var(--green); }
+.badge-days  { background: var(--blue-dim);   color: var(--blue); }
+.badge-freq  { background: var(--surface);    color: var(--text-2); border: 1px solid var(--border2); }
+.progress-bar { height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; }
+.progress-fill { height: 100%; border-radius: 99px; transition: width 0.5s; }
+.progress-fill.good   { background: linear-gradient(90deg, var(--green), #059669); }
+.progress-fill.mid    { background: linear-gradient(90deg, var(--orange), #D97706); }
+.progress-fill.low    { background: linear-gradient(90deg, var(--red), #DC2626); }
+
+/* ── MOTIVATE ────────────────────────────────── */
+.motivate {
+  text-align: center; padding: 24px 16px 10px;
+  font-size: 1.25rem; font-weight: 800; color: var(--purple);
+  letter-spacing: -0.4px;
+}
+.motivate span { color: var(--orange); }
+
+/* ── MODALS ──────────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,0.75); z-index: 200;
+  align-items: flex-end; justify-content: center;
+  padding: 0;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px 20px 0 0;
+  padding: 20px 18px calc(20px + env(safe-area-inset-bottom, 0px));
+  width: 100%; max-width: 540px;
+  max-height: 92vh; overflow-y: auto;
+  position: relative;
+  animation: slideUp 0.25s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle {
+  width: 40px; height: 4px; border-radius: 99px;
+  background: var(--border2); margin: 0 auto 18px;
+}
+.modal h3 { font-size: 1rem; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+.modal-sub { font-size: 0.75rem; color: var(--text-2); margin-bottom: 18px; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: var(--surface2); border: 1px solid var(--border);
+  border-radius: 50%; width: 28px; height: 28px; cursor: pointer;
+  color: var(--text-2); font-size: 0.9rem;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.form-row { margin-bottom: 14px; }
+.form-row label { display: block; font-size: 0.72rem; font-weight: 700; color: var(--text-2); margin-bottom: 6px; letter-spacing: 0.4px; text-transform: uppercase; }
+.form-row input, .form-row select {
+  width: 100%; padding: 10px 12px;
+  border: 1.5px solid var(--border2); border-radius: var(--radius-sm);
+  font-family: inherit; font-size: 0.85rem; color: var(--text);
+  background: var(--surface2); outline: none; transition: border-color 0.15s;
+  -webkit-appearance: none; appearance: none;
+}
+.form-row input:focus, .form-row select:focus { border-color: var(--purple); }
+.form-row select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23A39FC0' d='M6 8L0 0h12z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; padding-right: 32px; }
+
+/* Emoji picker */
+.emoji-picker-label { font-size: 0.72rem; font-weight: 700; color: var(--text-2); margin-bottom: 8px; display: block; letter-spacing: 0.4px; text-transform: uppercase; }
+.emoji-selected-preview {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.emoji-preview-box {
+  width: 44px; height: 44px; border-radius: var(--radius-sm);
+  background: var(--surface2); border: 1.5px solid var(--border2);
+  display: flex; align-items: center; justify-content: center; font-size: 1.5rem;
+}
+.emoji-preview-hint { font-size: 0.72rem; color: var(--text-3); }
+.emoji-grid {
+  display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px;
+  max-height: 180px; overflow-y: auto; background: var(--surface2);
+  border-radius: var(--radius-sm); border: 1px solid var(--border); padding: 8px;
+}
+.emoji-grid button {
+  background: none; border: none; font-size: 1.3rem; cursor: pointer;
+  padding: 5px; border-radius: 6px; transition: background 0.1s;
+  line-height: 1;
+}
+.emoji-grid button:hover, .emoji-grid button:active { background: var(--purple-dim); }
+.emoji-grid button.selected { background: var(--purple-dim); outline: 2px solid var(--purple); outline-offset: 1px; }
+
+.modal-actions { display: flex; gap: 8px; margin-top: 20px; }
+.btn-full { flex: 1; padding: 13px; border-radius: var(--radius-sm); border: none; font-family: inherit; font-size: 0.88rem; font-weight: 700; cursor: pointer; transition: all 0.15s; }
+.btn-primary { background: var(--purple-d); color: #fff; }
+.btn-primary:active { background: #5B21B6; }
+.btn-secondary { background: var(--surface2); color: var(--text-2); border: 1px solid var(--border2); }
+.btn-secondary:active { background: var(--border); }
+
+/* Freq selector */
+.freq-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
+.freq-btn {
+  padding: 10px 0; border-radius: var(--radius-sm); border: 1.5px solid var(--border2);
+  background: var(--surface2); color: var(--text-2); font-family: inherit;
+  font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.15s; text-align: center;
+}
+.freq-btn.selected { background: var(--purple-dim); color: var(--purple); border-color: var(--purple); }
+
+/* Export */
+.export-options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.export-card {
+  border: 1.5px solid var(--border2); border-radius: var(--radius-sm);
+  padding: 14px 10px; cursor: pointer; transition: all 0.15s; text-align: center;
+  background: var(--surface2);
+}
+.export-card:active { border-color: var(--purple); background: var(--purple-dim); }
+.export-card .ico { font-size: 1.6rem; margin-bottom: 6px; }
+.export-card h4 { font-size: 0.78rem; font-weight: 700; color: var(--text); }
+.export-card p { font-size: 0.66rem; color: var(--text-2); margin-top: 2px; }
+
+/* ── TOAST ───────────────────────────────────── */
+.toast {
+  position: fixed; bottom: calc(24px + env(safe-area-inset-bottom, 0px)); left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: var(--green); color: #fff;
+  padding: 10px 20px; border-radius: 99px;
+  font-size: 0.82rem; font-weight: 700;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+  opacity: 0; transition: all 0.3s; z-index: 300;
+  white-space: nowrap;
+}
+.toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+.toast.error { background: var(--red); }
+
+/* ── SCROLLBAR ───────────────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: var(--surface); }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 99px; }
+
+/* ── DESKTOP ─────────────────────────────────── */
+@media (min-width: 640px) {
+  .modal-overlay { align-items: center; }
+  .modal { border-radius: 20px; max-height: 85vh; padding: 24px 28px; }
+  main { padding: 16px 20px 60px; }
+  header { padding: 16px 20px; }
+  .header-left h1 { font-size: 1.2rem; }
+  .insights { grid-template-columns: repeat(6, 1fr); }
+  .emoji-grid { grid-template-columns: repeat(10, 1fr); max-height: 220px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-left">
+    <h1>Getting 1% Better ✨</h1>
+    <p id="header-date"></p>
+  </div>
+  <div class="header-actions">
+    <button class="btn btn-ghost" onclick="openAddProtocol()">+ Add</button>
+    <button class="btn btn-accent" onclick="openExport()">Export</button>
+  </div>
+</header>
+
+<!-- MONTH NAV -->
+<div class="month-nav">
+  <button class="month-nav-btn" onclick="changeMonth(-1)">‹</button>
+  <span class="month-label" id="month-label"></span>
+  <button class="month-nav-btn" onclick="changeMonth(1)">›</button>
+</div>
+
+<main>
+  <!-- INSIGHTS -->
+  <div class="insights" id="insights-row" style="margin-top:12px;"></div>
+
+  <!-- PROTOCOLS TABLE -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2>Protocols Tracker</h2>
+      <span class="section-hint">Tap: ✔ done → ✘ skip → clear</span>
+    </div>
+    <div class="table-scroll"><table id="protocol-table"></table></div>
+  </div>
+
+  <!-- SLEEP TABLE -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2>😴 Sleep Tracker</h2>
+      <span class="section-hint">Tap your hours slept</span>
+    </div>
+    <div class="table-scroll"><table id="sleep-table"></table></div>
+  </div>
+
+  <!-- HEATMAP -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2>Completion Heatmap</h2>
+    </div>
+    <div class="heatmap-grid" id="heatmap-grid"></div>
+  </div>
+
+  <!-- STATISTICS -->
+  <div class="section-card">
+    <div class="section-header">
+      <h2>📊 Statistics</h2>
+    </div>
+    <div class="stats-grid" id="stats-grid"></div>
+  </div>
+
+  <div class="motivate">YOU HAVE TO <span>DO IT!</span> 💪</div>
+</main>
+
+<!-- ══════════════ ADD PROTOCOL MODAL ══════════════ -->
+<div class="modal-overlay" id="add-protocol-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('add-protocol-modal')">✕</button>
+    <h3>Add New Protocol</h3>
+    <p class="modal-sub">Set a habit and how often you plan to do it each week.</p>
+
+    <!-- Emoji picker -->
+    <div class="form-row">
+      <span class="emoji-picker-label">Pick an Emoji</span>
+      <div class="emoji-selected-preview">
+        <div class="emoji-preview-box" id="selected-emoji-preview">🎯</div>
+        <span class="emoji-preview-hint">This will appear as your habit icon</span>
+      </div>
+      <div class="emoji-grid" id="emoji-grid"></div>
+    </div>
+
+    <div class="form-row">
+      <label>Habit Name</label>
+      <input type="text" id="new-protocol-name" placeholder="e.g. Morning run, Cold shower…" />
+    </div>
+
+    <div class="form-row">
+      <label>Days Per Week</label>
+      <div class="freq-grid" id="freq-grid">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn-full btn-secondary" onclick="closeModal('add-protocol-modal')">Cancel</button>
+      <button class="btn-full btn-primary" onclick="addProtocol()">Add Protocol</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════ EXPORT MODAL ══════════════ -->
+<div class="modal-overlay" id="export-modal">
+  <div class="modal">
+    <div class="modal-handle"></div>
+    <button class="modal-close" onclick="closeModal('export-modal')">✕</button>
+    <h3>Import / Export Data</h3>
+    <p class="modal-sub">Download your tracker data or import a previous export.</p>
+    <div class="export-options">
+      <div class="export-card" onclick="document.getElementById('import-file').click()">
+        <div class="ico">📥</div><h4>Import Data</h4><p>JSON backup or CSV export</p>
+      </div>
+      <div class="export-card" onclick="exportCSV()">
+        <div class="ico">📊</div><h4>CSV / Excel</h4><p>Spreadsheet apps</p>
+      </div>
+      <div class="export-card" onclick="exportJSON()">
+        <div class="ico">📦</div><h4>JSON Backup</h4><p>Full data backup</p>
+      </div>
+      <div class="export-card" onclick="exportInsights()">
+        <div class="ico">📋</div><h4>Insights Text</h4><p>Summary report</p>
+      </div>
+      <div class="export-card" onclick="printPage()">
+        <div class="ico">🖨️</div><h4>Print / PDF</h4><p>Save as PDF</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="import-file" accept=".json,.csv,application/json,text/csv" hidden onchange="importDataFile(this)" />
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ═════════════════════════════════════════════════
+//  CONSTANTS & STATE
+// ═════════════════════════════════════════════════
+const STORAGE_KEY = 'habit_tracker_v3';
+const TODAY = new Date();
+let viewYear  = TODAY.getFullYear();
+let viewMonth = TODAY.getMonth();
+
+const EMOJI_LIST = [
+  '🏃','🧘','💪','🚴','🏊','🧗','⛹️','🤸',
+  '🌅','🌿','🥗','💧','🧃','🍎','🥦','🥕',
+  '📚','✍️','🎯','💡','🧠','🔬','🎨','🎵',
+  '😴','🛌','⏰','🌙','☀️','🧊','🚿','🪥',
+  '💰','📈','🏦','💼','📝','📅','✅','🎖️',
+  '🤝','❤️','🙏','😊','🌈','⭐','🔥','💥',
+  '🚫','📵','🍫','🍭','🍷','🚬','🎮','📺',
+  '🌱','🌳','🌊','🌸','🦋','🐝','🌻','🍃'
+];
+
+let selectedEmoji = '🎯';
+let selectedFreq  = 7; // days per week
+
+// ═════════════════════════════════════════════════
+//  DATA LAYER
+// ═════════════════════════════════════════════════
+function loadData() {
+  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { return {}; }
+}
+function saveData(d) { localStorage.setItem(STORAGE_KEY, JSON.stringify(d)); }
+function getData()   { return loadData(); }
+
+function loadMeta() {
+  // Returns array of { name, emoji, freq }
+  const d = getData();
+  if (!d.meta) {
+    d.meta = [];
+    saveData(d);
+  }
+  return d.meta;
+}
+function seedTodayDefaults(d) {
+  const day = TODAY.getDate();
+  let changed = false;
+  for (let pr = 0; pr < (d.meta || []).length; pr++) {
+    const key = ck(TODAY.getFullYear(), TODAY.getMonth(), day, pr);
+    if (!d[key]) { d[key] = 'skip'; changed = true; }
+  }
+  return changed;
+}
+
+// ═════════════════════════════════════════════════
+//  HELPERS
+// ═════════════════════════════════════════════════
+function daysInMonth(y, m) { return new Date(y, m + 1, 0).getDate(); }
+function weekdayName(y, m, d) {
+  return ['Su','Mo','Tu','We','Th','Fr','Sa'][new Date(y, m, d).getDay()];
+}
+function isWeekend(y, m, d) {
+  const w = new Date(y, m, d).getDay();
+  return w === 0 || w === 6;
+}
+function monthLabel(y, m) {
+  return new Date(y, m, 1).toLocaleString('default', { month:'long', year:'numeric' });
+}
+function ck(y, m, day, pr) { return `p_${y}_${m}_${day}_${pr}`; }
+function sk(y, m, day)      { return `sl_${y}_${m}_${day}`; }
+function esc(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+// Week number inside a month (1-based, Mon-start), used for streak calc
+function weekOfMonth(y, m, day) {
+  // Simple: group into 7-day blocks starting from day 1
+  return Math.ceil(day / 7);
+}
+
+// ═════════════════════════════════════════════════
+//  STREAK CALCULATION (respects freq / week)
+//
+//  Logic:
+//  - Split the month into ISO weeks that touch this month.
+//  - For each week, count days done vs. the protocol's freq target.
+//  - A week is "passed" if done >= freq (or done >= days_in_week if short).
+//  - Streak = consecutive passed weeks ending at the latest completed week.
+// ═════════════════════════════════════════════════
+function getWeeksInMonth(y, m) {
+  const days = daysInMonth(y, m);
+  const weeks = [];
+  let start = 1;
+  while (start <= days) {
+    // week runs Mon–Sun; we simplify to 7-day chunks from day 1
+    const end = Math.min(start + 6, days);
+    weeks.push({ start, end });
+    start += 7;
+  }
+  return weeks;
+}
+
+function computeProtocolStreaks(y, m, prIdx, freq, d) {
+  const weeks = getWeeksInMonth(y, m);
+  const isCurrentMonth = y === TODAY.getFullYear() && m === TODAY.getMonth();
+  const todayD = TODAY.getDate();
+
+  // For each past (or current, partial) week, check if freq met
+  const passed = [];
+  for (const wk of weeks) {
+    // Only evaluate weeks that have at least partially passed
+    const lastDayToCheck = isCurrentMonth ? Math.min(wk.end, todayD) : wk.end;
+    if (lastDayToCheck < wk.start) { passed.push(null); continue; } // future
+
+    const daysInWk = wk.end - wk.start + 1;
+    const availDays = lastDayToCheck - wk.start + 1;
+    // Adjusted target: proportional to how much of week has passed (don't penalise partial last week)
+    const target = Math.ceil(freq * (availDays / 7));
+
+    let done = 0;
+    for (let day = wk.start; day <= lastDayToCheck; day++) {
+      if (d[ck(y, m, day, prIdx)] === 'done') done++;
+    }
+    // Week is "in progress" if it's the current week and not ended
+    const isLast = isCurrentMonth && wk.end >= todayD;
+    passed.push({ done, target, isLast });
+  }
+
+  // Streak = consecutive weeks where done >= target, counting backward from last evaluated
+  let currentStreak = 0, bestStreak = 0, runStreak = 0;
+  const evaluated = passed.filter(p => p !== null);
+
+  for (let i = 0; i < evaluated.length; i++) {
+    const p = evaluated[i];
+    if (p.done >= p.target) {
+      runStreak++;
+      if (runStreak > bestStreak) bestStreak = runStreak;
+    } else {
+      runStreak = 0;
+    }
+  }
+  currentStreak = runStreak;
+  return { currentStreak, bestStreak };
+}
+
+// ═════════════════════════════════════════════════
+//  CELL ACTIONS
+// ═════════════════════════════════════════════════
+function cycleCell(key) {
+  const d = getData();
+  const cur = d[key] || '';
+  const isToday = key.startsWith(`p_${TODAY.getFullYear()}_${TODAY.getMonth()}_${TODAY.getDate()}_`);
+  d[key] = isToday && cur === 'skip' ? 'done' : cur === '' ? 'done' : cur === 'done' ? 'skip' : '';
+  saveData(d);
+  render();
+}
+function cycleSleep(key, hrs) {
+  const d = getData();
+  d[key] = d[key] === String(hrs) ? '' : String(hrs);
+  saveData(d);
+  render();
+}
+
+// ═════════════════════════════════════════════════
+//  ADD PROTOCOL
+// ═════════════════════════════════════════════════
+function addProtocol() {
+  const name = document.getElementById('new-protocol-name').value.trim();
+  if (!name) { showToast('Enter a habit name', true); return; }
+  const d = getData();
+  const meta = loadMeta();
+  if (meta.length >= 12) { showToast('Max 12 protocols', true); return; }
+  meta.push({ name, emoji: selectedEmoji, freq: selectedFreq });
+  d.meta = meta;
+  d[ck(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate(), meta.length - 1)] = 'skip';
+  saveData(d);
+  closeModal('add-protocol-modal');
+  render();
+  showToast(`${selectedEmoji} ${name} added!`);
+}
+
+function saveProtocolName(idx, val) {
+  const d = getData();
+  const meta = loadMeta();
+  if (meta[idx]) { meta[idx].name = val; d.meta = meta; saveData(d); }
+}
+
+function deleteProtocol(idx) {
+  const meta = loadMeta();
+  const name = meta[idx] ? (meta[idx].emoji + ' ' + meta[idx].name) : 'this protocol';
+  if (!confirm(`Delete "${name}"?\nAll tracked data for this protocol will be removed.`)) return;
+  const d = getData();
+  // Remove all cell data for this protocol index, shift higher indices down
+  const days = daysInMonth(viewYear, viewMonth);
+  // Shift data: for every month stored, remove pr=idx and renumber pr>idx
+  const allKeys = Object.keys(d);
+  const toDelete = [];
+  const toRename = [];
+  for (const key of allKeys) {
+    const m = key.match(/^p_(\d+)_(\d+)_(\d+)_(\d+)$/);
+    if (!m) continue;
+    const pr = parseInt(m[4]);
+    if (pr === idx) { toDelete.push(key); }
+    else if (pr > idx) { toRename.push({ key, y:m[1], mo:m[2], day:m[3], pr }); }
+  }
+  for (const k of toDelete) delete d[k];
+  // Rename shifted keys (must process in order to avoid collision)
+  toRename.sort((a,b) => a.pr - b.pr);
+  for (const { key, y, mo, day, pr } of toRename) {
+    const newKey = `p_${y}_${mo}_${day}_${pr-1}`;
+    d[newKey] = d[key];
+    delete d[key];
+  }
+  meta.splice(idx, 1);
+  d.meta = meta;
+  saveData(d);
+  render();
+  showToast('Protocol deleted');
+}
+
+// ═════════════════════════════════════════════════
+//  RENDER ORCHESTRATOR
+// ═════════════════════════════════════════════════
+function render() {
+  renderHeader();
+  renderInsights();
+  renderProtocolTable();
+  renderSleepTable();
+  renderHeatmap();
+  renderStats();
+}
+
+// ═════════════════════════════════════════════════
+//  HEADER
+// ═════════════════════════════════════════════════
+function renderHeader() {
+  document.getElementById('header-date').textContent =
+    TODAY.toLocaleDateString('en-IN', { weekday:'short', day:'numeric', month:'short', year:'numeric' });
+  document.getElementById('month-label').textContent = monthLabel(viewYear, viewMonth);
+}
+
+// ═════════════════════════════════════════════════
+//  INSIGHTS
+// ═════════════════════════════════════════════════
+function renderInsights() {
+  const meta = loadMeta();
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  const isCurrentMonth = viewYear === TODAY.getFullYear() && viewMonth === TODAY.getMonth();
+  const daysPassed = isCurrentMonth ? TODAY.getDate() : days;
+
+  let totalDone = 0, totalPossible = 0;
+  let globalBestStreak = 0, globalCurStreak = 0;
+
+  for (let pr = 0; pr < meta.length; pr++) {
+    for (let day = 1; day <= daysPassed; day++) {
+      totalPossible++;
+      if (d[ck(viewYear, viewMonth, day, pr)] === 'done') totalDone++;
+    }
+    const s = computeProtocolStreaks(viewYear, viewMonth, pr, meta[pr].freq, d);
+    globalBestStreak = Math.max(globalBestStreak, s.bestStreak);
+    globalCurStreak  = Math.max(globalCurStreak, s.currentStreak);
+  }
+
+  const pct = totalPossible ? Math.round(totalDone / totalPossible * 100) : 0;
+
+  let sleepTotal = 0, sleepCount = 0;
+  for (let day = 1; day <= daysPassed; day++) {
+    const h = parseInt(d[sk(viewYear, viewMonth, day)] || '0');
+    if (h) { sleepTotal += h; sleepCount++; }
+  }
+  const avgSleep = sleepCount ? (sleepTotal / sleepCount).toFixed(1) : '—';
+
+  document.getElementById('insights-row').innerHTML = `
+    <div class="insight-card">
+      <div class="insight-val">${pct}%</div>
+      <div class="insight-label">Overall<br>Completion</div>
+    </div>
+    <div class="insight-card green">
+      <div class="insight-val">${totalDone}</div>
+      <div class="insight-label">Tasks<br>Done</div>
+    </div>
+    <div class="insight-card orange">
+      <div class="insight-val">${globalCurStreak}w</div>
+      <div class="insight-label">Best Current<br>Streak</div>
+    </div>
+    <div class="insight-card pink">
+      <div class="insight-val">${globalBestStreak}w</div>
+      <div class="insight-label">Best Streak<br>Ever</div>
+    </div>
+    <div class="insight-card blue">
+      <div class="insight-val">${avgSleep}h</div>
+      <div class="insight-label">Avg<br>Sleep</div>
+    </div>
+    <div class="insight-card red">
+      <div class="insight-val">${daysPassed}</div>
+      <div class="insight-label">Days<br>Tracked</div>
+    </div>
+  `;
+}
+
+// ═════════════════════════════════════════════════
+//  PROTOCOL TABLE
+// ═════════════════════════════════════════════════
+function renderProtocolTable() {
+  const meta = loadMeta();
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  const isCurrentMonth = viewYear === TODAY.getFullYear() && viewMonth === TODAY.getMonth();
+  const todayD = TODAY.getDate();
+
+  let html = '<thead>';
+  // Row 1 — day numbers
+  html += '<tr>';
+  html += `<th class="th-emoji" rowspan="2">Icon</th>`;
+  html += `<th class="th-protocol" rowspan="2">PROTOCOL</th>`;
+  for (let day = 1; day <= days; day++) {
+    const wk = isWeekend(viewYear, viewMonth, day);
+    const isTd = isCurrentMonth && day === todayD;
+    html += `<th class="th-day${wk?' weekend':''}${isTd?' today-hd':''}">${day}</th>`;
+  }
+  html += `<th class="th-total-h" rowspan="2">✔</th>`;
+  html += `<th class="th-del" rowspan="2" title="Delete"></th>`;
+  html += '</tr>';
+  // Row 2 — day names
+  html += '<tr>';
+  for (let day = 1; day <= days; day++) {
+    const wk = isWeekend(viewYear, viewMonth, day);
+    const isTd = isCurrentMonth && day === todayD;
+    html += `<th class="th-dayname${wk?' weekend':''}${isTd?' today-hd':''}">${weekdayName(viewYear, viewMonth, day)}</th>`;
+  }
+  html += '</tr></thead><tbody>';
+
+  const colTotals = new Array(days).fill(0);
+
+  for (let pr = 0; pr < meta.length; pr++) {
+    const { name, emoji } = meta[pr];
+    html += `<tr class="protocol-row">`;
+    html += `<td class="td-emoji" onclick="openEmojiEdit(${pr})" title="Change emoji">${esc(emoji)}</td>`;
+    html += `<td class="td-protocol"><input type="text" value="${esc(name)}" placeholder="Protocol" onchange="saveProtocolName(${pr},this.value)" /></td>`;
+    let rowDone = 0;
+    for (let day = 1; day <= days; day++) {
+      const key = ck(viewYear, viewMonth, day, pr);
+      const state = d[key] || '';
+      const isFuture = isCurrentMonth && day > todayD;
+      const isTd = isCurrentMonth && day === todayD;
+      const wk = isWeekend(viewYear, viewMonth, day);
+      if (state === 'done') { rowDone++; colTotals[day-1]++; }
+      const cls = state === 'done' ? 'done' : state === 'skip' ? 'skip' : '';
+      const icon = state === 'done' ? '✔' : state === 'skip' ? '✘' : '';
+      let tdCls = '';
+      if (wk) tdCls = ' weekend-col';
+      if (isTd) tdCls = ' today-col';
+      html += `<td class="${tdCls}"><button class="cell-btn ${cls}" ${isFuture?'disabled':''} onclick="cycleCell('${key}')">${icon}</button></td>`;
+    }
+    html += `<td class="td-total-val">${rowDone}</td>`;
+    html += `<td style="background:var(--red-dim);"><button class="td-del-btn" onclick="deleteProtocol(${pr})" title="Delete protocol">🗑</button></td>`;
+    html += `</tr>`;
+  }
+
+  // Total row
+  html += `<tr class="row-total">`;
+  html += `<td class="td-emoji">—</td>`;
+  html += `<td class="td-protocol" style="padding-left:8px;font-size:0.7rem;font-weight:800;">TOTAL</td>`;
+  for (let day = 1; day <= days; day++) {
+    html += `<td>${colTotals[day-1] || ''}</td>`;
+  }
+  html += `<td></td><td style="background:var(--red-dim);"></td></tr>`;
+  html += '</tbody>';
+  document.getElementById('protocol-table').innerHTML = html;
+}
+
+// ═════════════════════════════════════════════════
+//  SLEEP TABLE
+// ═════════════════════════════════════════════════
+function renderSleepTable() {
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  const isCurrentMonth = viewYear === TODAY.getFullYear() && viewMonth === TODAY.getMonth();
+  const todayD = TODAY.getDate();
+  const sleepHours = [9, 8, 7, 6, 5];
+  const cls = { 9:'s9', 8:'s8', 7:'s7', 6:'s6', 5:'s5' };
+  const icons = { 9:'💜', 8:'💚', 7:'💙', 6:'🟠', 5:'🔴' };
+
+  let html = '<thead><tr>';
+  html += `<th class="th-protocol" style="background:var(--surface2);color:var(--text-2);min-width:60px;">Sleep</th>`;
+  for (let day = 1; day <= days; day++) {
+    const wk = isWeekend(viewYear, viewMonth, day);
+    const isTd = isCurrentMonth && day === todayD;
+    html += `<th class="th-day${wk?' weekend':''}${isTd?' today-hd':''}">${day}</th>`;
+  }
+  html += '</tr><tr>';
+  html += `<th class="th-dayname" style="background:var(--surface);"></th>`;
+  for (let day = 1; day <= days; day++) {
+    const wk = isWeekend(viewYear, viewMonth, day);
+    html += `<th class="th-dayname${wk?' weekend':''}">${weekdayName(viewYear, viewMonth, day)}</th>`;
+  }
+  html += '</tr></thead><tbody>';
+
+  for (const hrs of sleepHours) {
+    html += `<tr><td class="sleep-label-cell">${icons[hrs]} ${hrs}h</td>`;
+    for (let day = 1; day <= days; day++) {
+      const key = sk(viewYear, viewMonth, day);
+      const logged = d[key] || '';
+      const isActive = logged === String(hrs);
+      const isFuture = isCurrentMonth && day > todayD;
+      const isTd = isCurrentMonth && day === todayD;
+      const wk = isWeekend(viewYear, viewMonth, day);
+      let tdCls = '';
+      if (wk) tdCls = ' weekend-col';
+      if (isTd) tdCls = ' today-col';
+      html += `<td class="${tdCls}"><button class="sleep-btn ${isActive?cls[hrs]:''}" ${isFuture?'disabled':''} onclick="cycleSleep('${key}',${hrs})">${isActive?'●':''}</button></td>`;
+    }
+    html += `</tr>`;
+  }
+  html += '</tbody>';
+  document.getElementById('sleep-table').innerHTML = html;
+}
+
+// ═════════════════════════════════════════════════
+//  HEATMAP
+// ═════════════════════════════════════════════════
+function renderHeatmap() {
+  const meta = loadMeta();
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  const isCurrentMonth = viewYear === TODAY.getFullYear() && viewMonth === TODAY.getMonth();
+  const todayD = TODAY.getDate();
+
+  let html = '';
+  for (let day = 1; day <= days; day++) {
+    let done = 0;
+    for (let pr = 0; pr < meta.length; pr++) {
+      if (d[ck(viewYear, viewMonth, day, pr)] === 'done') done++;
+    }
+    const isFuture = isCurrentMonth && day > todayD;
+    const pBucket = isFuture || meta.length === 0 ? 0 :
+      done === 0 ? 0 : done <= meta.length * 0.25 ? 1 :
+      done <= meta.length * 0.5 ? 2 : done <= meta.length * 0.75 ? 3 : 4;
+    const isTd = isCurrentMonth && day === todayD;
+    html += `<div class="hm-cell${isTd?' today-hm':''}" data-p="${pBucket}" title="Day ${day}: ${done}/${meta.length}"></div>`;
+  }
+  document.getElementById('heatmap-grid').innerHTML = html;
+}
+
+// ═════════════════════════════════════════════════
+//  STATISTICS (per-protocol with streaks)
+// ═════════════════════════════════════════════════
+function renderStats() {
+  const meta = loadMeta();
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  const isCurrentMonth = viewYear === TODAY.getFullYear() && viewMonth === TODAY.getMonth();
+  const daysPassed = isCurrentMonth ? TODAY.getDate() : days;
+
+  let html = '';
+  for (let pr = 0; pr < meta.length; pr++) {
+    const { name, emoji, freq } = meta[pr];
+    let done = 0;
+    for (let day = 1; day <= daysPassed; day++) {
+      if (d[ck(viewYear, viewMonth, day, pr)] === 'done') done++;
+    }
+    // Expected: freq/7 * daysPassed
+    const expected = Math.round(freq / 7 * daysPassed);
+    const pct = expected > 0 ? Math.min(100, Math.round(done / expected * 100)) : 0;
+    const { currentStreak, bestStreak } = computeProtocolStreaks(viewYear, viewMonth, pr, freq, d);
+
+    const fillCls = pct >= 75 ? 'good' : pct >= 40 ? 'mid' : 'low';
+
+    html += `
+      <div class="stat-row">
+        <div class="stat-row-top">
+          <div class="stat-name">
+            <span class="emo">${esc(emoji)}</span>
+            <span>${esc(name)}</span>
+          </div>
+          <div class="stat-badges">
+            <span class="badge badge-freq">${freq}×/wk</span>
+            <span class="badge badge-pct">${pct}%</span>
+          </div>
+        </div>
+        <div class="progress-bar" style="margin-bottom:8px;">
+          <div class="progress-fill ${fillCls}" style="width:${pct}%"></div>
+        </div>
+        <div class="stat-badges">
+          <span class="badge badge-days">${done}/${expected} done</span>
+          <span class="badge badge-streak">🔥 ${currentStreak}wk streak</span>
+          <span class="badge badge-best">⭐ Best ${bestStreak}wk</span>
+        </div>
+      </div>`;
+  }
+  if (!html) html = `<p style="color:var(--text-3);font-size:0.82rem;padding:4px 0;">No protocols yet. Add one to start!</p>`;
+  document.getElementById('stats-grid').innerHTML = html;
+}
+
+// ═════════════════════════════════════════════════
+//  EMOJI PICKER (add modal)
+// ═════════════════════════════════════════════════
+function buildEmojiGrid() {
+  const grid = document.getElementById('emoji-grid');
+  grid.innerHTML = EMOJI_LIST.map((e, i) =>
+    `<button type="button" onclick="selectEmoji('${e}')" class="${e === selectedEmoji ? 'selected' : ''}">${e}</button>`
+  ).join('');
+}
+function selectEmoji(e) {
+  selectedEmoji = e;
+  document.getElementById('selected-emoji-preview').textContent = e;
+  buildEmojiGrid();
+}
+
+// Inline emoji edit for existing protocol
+function openEmojiEdit(prIdx) {
+  // Reuse add modal but in edit mode — simpler: just open a quick picker
+  selectedEmoji = loadMeta()[prIdx].emoji || '🎯';
+  // Build a tiny inline picker using a temporary overlay
+  const overlay = document.createElement('div');
+  overlay.style.cssText = `position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:300;display:flex;align-items:flex-end;justify-content:center;`;
+  overlay.innerHTML = `
+    <div style="background:var(--surface);border-radius:20px 20px 0 0;padding:18px;width:100%;max-width:400px;border:1px solid var(--border2);">
+      <div style="width:36px;height:4px;border-radius:99px;background:var(--border2);margin:0 auto 14px;"></div>
+      <p style="font-size:0.8rem;font-weight:700;color:var(--text-2);margin-bottom:10px;letter-spacing:0.5px;">CHOOSE EMOJI</p>
+      <div id="quick-emoji-grid" style="display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:200px;overflow-y:auto;background:var(--surface2);border-radius:10px;border:1px solid var(--border);padding:8px;"></div>
+      <div style="display:flex;gap:8px;margin-top:14px;">
+        <button onclick="this.closest('div[style]').remove()" style="flex:1;padding:11px;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;color:var(--text-2);font-family:inherit;font-size:0.84rem;font-weight:700;cursor:pointer;">Cancel</button>
+      </div>
+    </div>`;
+  document.body.appendChild(overlay);
+  overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+
+  const g = document.getElementById('quick-emoji-grid');
+  g.innerHTML = EMOJI_LIST.map(e =>
+    `<button onclick="saveEmojiEdit(${prIdx},'${e}',this.closest('div[style]'))" style="background:none;border:none;font-size:1.3rem;cursor:pointer;padding:5px;border-radius:6px;">${e}</button>`
+  ).join('');
+}
+
+function saveEmojiEdit(prIdx, emoji, overlayEl) {
+  const d = getData();
+  const meta = loadMeta();
+  if (meta[prIdx]) { meta[prIdx].emoji = emoji; d.meta = meta; saveData(d); }
+  overlayEl.remove();
+  render();
+  showToast(`Emoji updated to ${emoji}`);
+}
+
+// ═════════════════════════════════════════════════
+//  FREQ SELECTOR
+// ═════════════════════════════════════════════════
+function buildFreqGrid() {
+  const g = document.getElementById('freq-grid');
+  g.innerHTML = [1,2,3,4,5,6,7].map(n =>
+    `<button type="button" class="freq-btn${n===selectedFreq?' selected':''}" onclick="selectFreq(${n})">${n}</button>`
+  ).join('');
+}
+function selectFreq(n) {
+  selectedFreq = n;
+  buildFreqGrid();
+}
+
+// ═════════════════════════════════════════════════
+//  MODALS
+// ═════════════════════════════════════════════════
+function openAddProtocol() {
+  selectedEmoji = '🎯';
+  selectedFreq  = 7;
+  document.getElementById('new-protocol-name').value = '';
+  buildEmojiGrid();
+  buildFreqGrid();
+  document.getElementById('selected-emoji-preview').textContent = '🎯';
+  document.getElementById('add-protocol-modal').classList.add('open');
+  setTimeout(() => document.getElementById('new-protocol-name').focus(), 100);
+}
+function openExport() { document.getElementById('export-modal').classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+  if (e.key === 'Enter' && document.getElementById('add-protocol-modal').classList.contains('open')
+    && document.activeElement === document.getElementById('new-protocol-name'))
+    addProtocol();
+});
+
+// ═════════════════════════════════════════════════
+//  MONTH NAV
+// ═════════════════════════════════════════════════
+function changeMonth(dir) {
+  viewMonth += dir;
+  if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+  if (viewMonth < 0)  { viewMonth = 11; viewYear--; }
+  render();
+}
+
+// ═════════════════════════════════════════════════
+//  EXPORT
+// ═════════════════════════════════════════════════
+function exportCSV() {
+  const meta = loadMeta();
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  let rows = [['Emoji','Protocol','Freq/Wk',...Array.from({length:days},(_,i)=>`Day ${i+1}`),'Total Done']];
+  for (let pr = 0; pr < meta.length; pr++) {
+    let row = [meta[pr].emoji, meta[pr].name, meta[pr].freq];
+    let total = 0;
+    for (let day = 1; day <= days; day++) {
+      const v = d[ck(viewYear,viewMonth,day,pr)] || '';
+      row.push(v==='done'?'1':v==='skip'?'X':'');
+      if (v==='done') total++;
+    }
+    row.push(total); rows.push(row);
+  }
+  rows.push([]);
+  rows.push(['SLEEP',...Array.from({length:days},(_,i)=>`Day ${i+1}`)]);
+  rows.push(['Hours',...Array.from({length:days},(_,i)=>d[sk(viewYear,viewMonth,i+1)]||'')]);
+  const csv = rows.map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\n');
+  dl(`habit_${viewYear}_${viewMonth+1}.csv`,csv,'text/csv');
+  closeModal('export-modal'); showToast('CSV exported! 📊');
+}
+function exportJSON() {
+  dl(`backup_${Date.now()}.json`,JSON.stringify(getData(),null,2),'application/json');
+  closeModal('export-modal'); showToast('Backup saved! 📦');
+}
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const char = text[i];
+    if (quoted) {
+      if (char === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (char === '"') quoted = false;
+      else field += char;
+    } else if (char === '"' && field === '') {
+      quoted = true;
+    } else if (char === ',') {
+      row.push(field); field = '';
+    } else if (char === '\n' || char === '\r') {
+      if (char === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else {
+      field += char;
+    }
+  }
+  if (quoted) throw new Error('The CSV file has an unfinished quoted field.');
+  if (field !== '' || row.length) { row.push(field); rows.push(row); }
+  return rows;
+}
+function importCSV(text, filename) {
+  const match = filename.match(/^habit_(\d{4})_(\d{1,2})\.csv$/i);
+  if (!match) throw new Error('CSV imports must keep the exported habit_YEAR_MONTH.csv filename.');
+  const year = Number(match[1]), month = Number(match[2]) - 1;
+  if (month < 0 || month > 11) throw new Error('The CSV filename contains an invalid month.');
+  const rows = parseCSV(text);
+  const header = rows[0] || [];
+  if (header[0] !== 'Emoji' || header[1] !== 'Protocol' || header[2] !== 'Freq/Wk')
+    throw new Error('This CSV is not a Habit Tracker export.');
+
+  const dayColumns = new Map();
+  header.forEach((value, index) => {
+    const dayMatch = value.match(/^Day (\d+)$/i);
+    if (dayMatch) dayColumns.set(Number(dayMatch[1]), index);
+  });
+  const days = daysInMonth(year, month);
+  if (dayColumns.size !== days || Array.from({length: days}, (_, i) => dayColumns.has(i + 1)).includes(false))
+    throw new Error('The CSV day columns do not match the month in its filename.');
+
+  const imported = [];
+  let sleepRow = null, hoursRow = null;
+  for (let i = 1; i < rows.length; i++) {
+    const current = rows[i];
+    if (!current.length || current.every(value => value === '')) continue;
+    if (current[0] === 'SLEEP') { sleepRow = current; hoursRow = rows[i + 1]; break; }
+    const name = (current[1] || '').trim();
+    const freq = Number(current[2]);
+    if (!name || !Number.isInteger(freq) || freq < 1 || freq > 7)
+      throw new Error(`Invalid protocol data on CSV row ${i + 1}.`);
+    const values = [];
+    for (let day = 1; day <= days; day++) {
+      const value = (current[dayColumns.get(day)] || '').trim().toUpperCase();
+      if (value !== '' && value !== '1' && value !== 'X')
+        throw new Error(`Invalid value for ${name}, day ${day}.`);
+      values.push(value === '1' ? 'done' : value === 'X' ? 'skip' : '');
+    }
+    imported.push({ name, emoji: current[0] || '🎯', freq, values });
+  }
+  if (!sleepRow || !hoursRow || hoursRow[0] !== 'Hours')
+    throw new Error('The CSV is missing its sleep data section.');
+  const sleepValues = [];
+  for (let day = 1; day <= days; day++) {
+    const value = (hoursRow[day] || '').trim();
+    if (value !== '' && !['5','6','7','8','9'].includes(value))
+      throw new Error(`Invalid sleep value for day ${day}.`);
+    sleepValues.push(value);
+  }
+
+  const d = getData();
+  const meta = Array.isArray(d.meta) ? d.meta.slice() : [];
+  const seen = new Set();
+  const protocolIndices = [];
+  for (const protocol of imported) {
+    if (seen.has(protocol.name)) throw new Error(`Duplicate protocol name in CSV: ${protocol.name}.`);
+    seen.add(protocol.name);
+    let index = meta.findIndex(item => item.name === protocol.name);
+    if (index < 0) {
+      if (meta.length >= 12) throw new Error('Import would exceed the 12-protocol limit.');
+      index = meta.length;
+      meta.push({ name: protocol.name, emoji: protocol.emoji, freq: protocol.freq });
+    } else {
+      meta[index] = { ...meta[index], emoji: protocol.emoji, freq: protocol.freq };
+    }
+    protocolIndices.push(index);
+  }
+  if (!confirm(`Import ${monthLabel(year, month)} CSV? It will replace this month's values for the protocols and sleep data in the file.`))
+    return false;
+
+  d.meta = meta;
+  for (const index of protocolIndices) {
+    for (let day = 1; day <= days; day++) delete d[ck(year, month, day, index)];
+  }
+  imported.forEach((protocol, rowIndex) => {
+    const index = protocolIndices[rowIndex];
+    protocol.values.forEach((value, dayIndex) => {
+      if (value) d[ck(year, month, dayIndex + 1, index)] = value;
+    });
+  });
+  for (let day = 1; day <= days; day++) delete d[sk(year, month, day)];
+  sleepValues.forEach((value, dayIndex) => {
+    if (value) d[sk(year, month, dayIndex + 1)] = value;
+  });
+  seedTodayDefaults(d);
+  saveData(d);
+  viewYear = year; viewMonth = month;
+  render();
+  showToast('CSV imported! 📊');
+  return true;
+}
+function importJSON(text) {
+  let imported;
+  try { imported = JSON.parse(text); }
+  catch { throw new Error('The selected JSON file is not valid.'); }
+  if (!imported || typeof imported !== 'object' || Array.isArray(imported) ||
+      !Array.isArray(imported.meta) || imported.meta.length > 12 ||
+      imported.meta.some(item => !item || typeof item.name !== 'string' ||
+        typeof item.emoji !== 'string' || !Number.isInteger(item.freq) || item.freq < 1 || item.freq > 7))
+    throw new Error('This JSON file is not a valid Habit Tracker backup.');
+  if (!confirm('Restore this backup? It will replace all tracker data currently saved in this browser.'))
+    return false;
+  seedTodayDefaults(imported);
+  try { saveData(imported); }
+  catch (error) { throw new Error(`Could not save the imported backup: ${error.message}`); }
+  render();
+  showToast('Backup imported! 📦');
+  return true;
+}
+async function importDataFile(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    if (/\.json$/i.test(file.name)) importJSON(text);
+    else if (/\.csv$/i.test(file.name)) importCSV(text, file.name);
+    else throw new Error('Choose a JSON backup or Habit Tracker CSV export.');
+  } catch (error) {
+    showToast(error.message || 'Import failed.', true);
+  } finally {
+    input.value = '';
+  }
+}
+function exportInsights() {
+  const meta = loadMeta();
+  const days = daysInMonth(viewYear, viewMonth);
+  const d = getData();
+  const isCurrentMonth = viewYear===TODAY.getFullYear()&&viewMonth===TODAY.getMonth();
+  const dp = isCurrentMonth ? TODAY.getDate() : days;
+  let txt = `HABIT TRACKER INSIGHTS\nMonth: ${monthLabel(viewYear,viewMonth)}\nGenerated: ${new Date().toLocaleString('en-IN')}\n\n${'='.repeat(50)}\n\n`;
+  for (let pr = 0; pr < meta.length; pr++) {
+    let done = 0;
+    for (let day = 1; day <= dp; day++) {
+      if (d[ck(viewYear,viewMonth,day,pr)]==='done') done++;
+    }
+    const exp = Math.round(meta[pr].freq/7*dp);
+    const { currentStreak, bestStreak } = computeProtocolStreaks(viewYear,viewMonth,pr,meta[pr].freq,d);
+    txt += `${meta[pr].emoji} ${meta[pr].name} (${meta[pr].freq}×/wk)\n  Done: ${done}/${exp} | Streak: ${currentStreak}wk | Best: ${bestStreak}wk\n\n`;
+  }
+  dl(`insights_${viewYear}_${viewMonth+1}.txt`,txt,'text/plain');
+  closeModal('export-modal'); showToast('Insights exported! 📋');
+}
+function printPage() { closeModal('export-modal'); window.print(); }
+function dl(fn,content,mime) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([content],{type:mime}));
+  a.download = fn; a.click();
+}
+
+// ═════════════════════════════════════════════════
+//  TOAST
+// ═════════════════════════════════════════════════
+function showToast(msg, isError=false) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.className = 'toast show' + (isError?' error':'');
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>t.classList.remove('show'), 2600);
+}
+
+// ═════════════════════════════════════════════════
+//  BOOT
+// ═════════════════════════════════════════════════
+loadMeta();
+const initialData = getData();
+if (seedTodayDefaults(initialData)) saveData(initialData);
+render();
+</script>
+</body>
+</html>
+
+</body></html>
